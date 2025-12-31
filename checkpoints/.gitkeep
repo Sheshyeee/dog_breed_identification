@@ -1,0 +1,2 @@
+# This file ensures the checkpoints directory exists in git
+# Checkpoints will be saved here during training

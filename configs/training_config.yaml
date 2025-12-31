@@ -1,0 +1,81 @@
+# Training Configuration
+training:
+  batch_size: 32
+  num_epochs: 100
+  num_workers: 4
+  pin_memory: true
+  mixed_precision: true
+
+# Model Configuration
+model:
+  architecture: "efficientnet_v2_l"
+  pretrained: true
+  num_classes: 120 # Stanford Dogs dataset has 120 breeds
+  dropout_rate: 0.3
+  fc_hidden_size: 1024
+
+# Optimization
+optimizer:
+  name: "AdamW"
+  learning_rate: 0.001
+  weight_decay: 0.05
+  momentum: 0.9
+
+# Learning Rate Scheduler
+scheduler:
+  name: "CosineAnnealingWarmRestarts"
+  T_0: 10
+  T_mult: 2
+  eta_min: 1e-6
+
+# Data Augmentation
+augmentation:
+  train:
+    resize: [384, 384]
+    random_crop: [331, 331]
+    horizontal_flip: true
+    vertical_flip: false
+    rotation_limit: 15
+    brightness_limit: 0.2
+    contrast_limit: 0.2
+    hue_shift_limit: 20
+    saturation_limit: 0.2
+    cutout: true
+    cutout_holes: 3
+    cutout_size: 32
+    mixup: true
+    mixup_alpha: 0.2
+    cutmix: true
+    cutmix_alpha: 1.0
+
+  val:
+    resize: [331, 331]
+    center_crop: [331, 331]
+
+# Dataset Paths
+paths:
+  data_dir: "./data/stanford_dogs"
+  train_dir: "./data/stanford_dogs/train"
+  val_dir: "./data/stanford_dogs/val"
+  test_dir: "./data/stanford_dogs/test"
+  checkpoint_dir: "./checkpoints"
+  log_dir: "./logs"
+
+# Training Settings
+settings:
+  early_stopping_patience: 15
+  save_best_only: true
+  checkpoint_frequency: 5
+  use_tensorboard: true
+  use_wandb: false
+  seed: 42
+
+# Advanced Techniques
+advanced:
+  label_smoothing: 0.1
+  stochastic_depth: 0.2
+  gradient_clipping: 1.0
+  ema_decay: 0.999
+  progressive_resizing: true
+  progressive_epochs: [30, 60, 90]
+  progressive_sizes: [224, 288, 331]
